@@ -1,0 +1,208 @@
+:root {
+  --vinho: #7a1c17;
+  --vinho-escuro: #5a130f;
+  --creme: #faf6f1;
+  --areia: #f1e8de;
+  --texto: #1f1a17;
+  --suave: #6b605a;
+  --borda: #e4d8cc;
+  --raio: 14px;
+  --largura: 1040px;
+  font-size: 100%;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--creme);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--vinho); }
+a:hover { color: var(--vinho-escuro); }
+
+.container {
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Topo */
+.topo {
+  background: #fff;
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topo .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+.topo .marca img { height: 40px; width: auto; }
+.topo nav { display: none; gap: 1.5rem; }
+.topo nav a {
+  color: var(--texto);
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 500;
+}
+.topo nav a:hover { color: var(--vinho); }
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .85rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid var(--vinho);
+  transition: background .15s, color .15s;
+}
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao.cheio { background: var(--vinho); color: #fff; }
+.botao.cheio:hover { background: var(--vinho-escuro); border-color: var(--vinho-escuro); color: #fff; }
+.botao.vazado { background: transparent; color: var(--vinho); }
+.botao.vazado:hover { background: var(--vinho); color: #fff; }
+.botao.pequeno { padding: .5rem 1rem; font-size: .9rem; }
+
+/* Destaque */
+.destaque {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(122, 28, 23, .08), transparent 55%),
+    linear-gradient(180deg, #fff 0%, var(--creme) 100%);
+  padding: 3.5rem 0 3rem;
+  text-align: center;
+}
+.destaque .gota { width: 64px; margin: 0 auto 1.5rem; }
+.destaque h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 6vw, 3rem);
+  line-height: 1.2;
+  margin: 0 auto 1rem;
+  max-width: 18em;
+}
+.destaque h1 em { color: var(--vinho); font-style: italic; }
+.destaque p {
+  color: var(--suave);
+  font-size: 1.1rem;
+  margin: 0 auto 2rem;
+  max-width: 34em;
+}
+.acoes { display: flex; flex-direction: column; gap: .75rem; align-items: center; }
+
+/* Seções */
+section { padding: 3rem 0; }
+section.claro { background: #fff; border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+.rotulo {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--vinho);
+  margin: 0 0 .5rem;
+}
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+.texto { max-width: 40em; }
+.texto p { margin: 0 0 1rem; }
+
+/* Cartões */
+.cartoes { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.cartao {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+}
+section.claro .cartao { background: var(--creme); }
+.cartao h3 { margin: 0 0 .25rem; font-size: 1.15rem; }
+.cartao .quando {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  color: var(--vinho);
+  margin: .25rem 0 .5rem;
+}
+.cartao p { margin: 0 0 .75rem; color: var(--suave); }
+.cartao p:last-child { margin-bottom: 0; }
+
+/* Endereço e contato */
+.endereco { font-style: normal; font-size: 1.1rem; margin: 0 0 1.25rem; }
+.lista-contato { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.lista-contato li { display: flex; align-items: center; gap: .75rem; }
+.lista-contato svg { width: 22px; height: 22px; color: var(--vinho); flex: none; }
+.lista-contato a { text-decoration: none; color: var(--texto); font-weight: 500; word-break: break-word; }
+.lista-contato a:hover { color: var(--vinho); }
+
+.duas-colunas > div + div { margin-top: 3rem; }
+
+/* Redes */
+.redes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+
+/* Política */
+.politica { padding: 2.5rem 0 3rem; }
+.politica .texto { max-width: 46em; }
+.politica h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+  margin: 0 0 .5rem;
+}
+.politica .atualizado { color: var(--suave); margin: 0 0 2rem; }
+.politica h2 { font-size: 1.35rem; margin: 2rem 0 .75rem; }
+.politica ul { padding-left: 1.25rem; margin: 0 0 1rem; }
+.politica li { margin-bottom: .4rem; }
+.politica .caixa {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--vinho);
+  border-radius: var(--raio);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+
+/* Rodapé */
+.rodape {
+  background: var(--texto);
+  color: #d9d0c9;
+  padding: 2.5rem 0 2rem;
+  font-size: .92rem;
+}
+.rodape a { color: #fff; }
+.rodape .identificacao { color: #fff; font-weight: 600; margin: 0 0 .5rem; }
+.rodape p { margin: 0 0 .5rem; }
+.rodape .links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1rem; }
+
+@media (min-width: 720px) {
+  .topo nav { display: flex; }
+  .topo .marca img { height: 46px; }
+  .destaque { padding: 5rem 0 4.5rem; }
+  .acoes { flex-direction: row; justify-content: center; }
+  section { padding: 4.5rem 0; }
+  .cartoes { grid-template-columns: repeat(2, 1fr); }
+  .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .duas-colunas > div + div { margin-top: 0; }
+}
