@@ -36,12 +36,10 @@ h3 { font-size: clamp(1.17rem, 1.88vw, 1.65rem); line-height: 1.2; letter-spacin
 .escuro :focus-visible { outline-color: var(--creme); }
 .escuro .botao { background: var(--creme); border-color: var(--creme); color: var(--vinho); }
 .escuro .botao:hover { background: #fff; border-color: #fff; }
-.escuro .botao.linha { background: transparent; color: var(--creme); }
-.escuro .botao.linha:hover { background: rgba(245, 233, 217, .14); }
 
 .abertura { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 80px); padding: 9rem var(--margem) clamp(2.5rem, 6vw, 5rem); background: var(--marrom); }
 /* a foto ocupa o quadro todo, inclusive atrás do menu; a frase fica embaixo, sobre o público */
-.com-foto { justify-content: flex-start; min-height: 100svh; padding-top: 93vw; }
+.com-foto { justify-content: flex-start; min-height: 0; padding-top: 93vw; padding-bottom: 3.25rem; }
 .com-foto .foto { position: absolute; top: 0; left: 0; z-index: -2; width: 100%; height: 150vw; object-fit: cover; object-position: 50% 0; }
 .com-foto::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(43, 22, 15, 0) 72vw, rgba(43, 22, 15, .74) 94vw, rgba(43, 22, 15, .86) 125vw, var(--marrom) 148vw); }
 .com-foto::after { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 7rem; background: linear-gradient(to bottom, rgba(43, 22, 15, .7), rgba(43, 22, 15, 0)); }
@@ -58,6 +56,7 @@ h3 { font-size: clamp(1.17rem, 1.88vw, 1.65rem); line-height: 1.2; letter-spacin
 .quem { display: grid; gap: 2.75rem; padding: var(--respiro) var(--margem); }
 .quem p { max-width: 32em; margin-top: 1.1rem; font-size: 1.2rem; }
 .quem h2 + p { margin-top: 1.75rem; }
+.quem a { display: inline-block; margin-top: 1.1rem; font-weight: 600; }
 .quem img, .encontros img { width: 100%; height: auto; object-fit: cover; }
 .quem img { border-radius: 9rem 9rem 9rem 0; }
 
@@ -79,7 +78,7 @@ h3 { font-size: clamp(1.17rem, 1.88vw, 1.65rem); line-height: 1.2; letter-spacin
 .apostolos .retrato { width: 108%; max-width: none; height: auto; margin-left: -4%; }
 
 .contato { background: var(--marrom); padding: var(--respiro) var(--margem) 2.5rem; }
-.contato .canais { display: grid; gap: 2rem; margin-top: 2.5rem; }
+.contato .canais { display: grid; gap: 2rem; margin-top: 2.25rem; }
 .contato ul { list-style: none; margin: 0; padding: 0; }
 .contato li { padding: .3rem 0; }
 .contato .principal { font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
@@ -114,7 +113,6 @@ h3 { font-size: clamp(1.17rem, 1.88vw, 1.65rem); line-height: 1.2; letter-spacin
   .com-foto h1 { font-size: clamp(2.4rem, 4.9vw, 5.4rem); }
   .com-foto .antes { margin-bottom: .7rem; }
   .com-foto p { margin-top: 1.1rem; }
-  .com-foto .acoes { margin-top: 1.5rem; }
   .quem { grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; }
   .encontros { grid-template-columns: 5fr 6fr; gap: 6vw; align-items: center; }
   .encontros img { aspect-ratio: 5/6; }
