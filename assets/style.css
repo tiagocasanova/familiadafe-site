@@ -43,13 +43,14 @@ h3 { font-size: clamp(1.17rem, 1.88vw, 1.65rem); line-height: 1.2; letter-spacin
 /* a foto ocupa o quadro todo, inclusive atrás do menu; a frase fica embaixo, sobre o público */
 .com-foto { justify-content: flex-start; min-height: 100svh; padding-top: 93vw; }
 .com-foto .foto { position: absolute; top: 0; left: 0; z-index: -2; width: 100%; height: 150vw; object-fit: cover; object-position: 50% 0; }
-.com-foto::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(43, 22, 15, 0) 78vw, rgba(43, 22, 15, .72) 98vw, rgba(43, 22, 15, .86) 125vw, var(--marrom) 148vw); }
+.com-foto::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(43, 22, 15, 0) 72vw, rgba(43, 22, 15, .74) 94vw, rgba(43, 22, 15, .86) 125vw, var(--marrom) 148vw); }
 .com-foto::after { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 7rem; background: linear-gradient(to bottom, rgba(43, 22, 15, .7), rgba(43, 22, 15, 0)); }
 .abertura h1 { font-size: clamp(1.97rem, 5.64vw, 5.83rem); line-height: 1.08; letter-spacing: -.04em; text-transform: uppercase; }
 .abertura h1 span { display: block; }
 .abertura .antes { margin-bottom: 1.1rem; font-family: "Figtree", sans-serif; font-size: clamp(1.25rem, 2vw, 1.9rem); font-weight: 500; line-height: 1.3; letter-spacing: 0; text-transform: none; }
 .abertura p { margin-top: 1.6rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
 .abertura .gota { position: absolute; top: 1.5rem; right: var(--margem); width: 26vw; height: auto; animation: digital 1.1s cubic-bezier(.3, 0, .2, 1) both; }
+.com-foto .saudacao { margin: 0 0 1.1rem; text-shadow: 0 0 .7em var(--marrom), 0 0 .3em rgba(43, 22, 15, .7); font-family: var(--titulo); font-size: clamp(1rem, 1.55vw, 1.6rem); font-weight: 700; line-height: 1.3; letter-spacing: -.03em; }
 .acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 @keyframes digital { from { clip-path: circle(0 at 44% 60%); } to { clip-path: circle(100% at 44% 60%); } }
 
@@ -107,7 +108,7 @@ h3 { font-size: clamp(1.17rem, 1.88vw, 1.65rem); line-height: 1.2; letter-spacin
   .abertura > div { max-width: 50vw; }
   .abertura .gota { top: 2.5rem; width: 20vw; max-height: 80%; }
   .com-foto .foto { height: 100%; object-position: 50% 85%; }
-  .com-foto::before { background: linear-gradient(to bottom, rgba(43, 22, 15, 0) 36%, rgba(43, 22, 15, .7) 58%, rgba(43, 22, 15, .93) 100%); }
+  .com-foto::before { background: linear-gradient(to bottom, rgba(43, 22, 15, 0) 32%, rgba(43, 22, 15, .72) 53%, rgba(43, 22, 15, .93) 100%); }
   .com-foto::after { height: 9rem; background: linear-gradient(to bottom, rgba(43, 22, 15, .82), rgba(43, 22, 15, 0)); }
   .com-foto > div { max-width: 82vw; }
   .com-foto h1 { font-size: clamp(2.4rem, 4.9vw, 5.4rem); }
