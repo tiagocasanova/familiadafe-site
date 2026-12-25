@@ -1,223 +1,123 @@
-/* Cores do logo e do prédio da igreja */
+/* Fontes livres (SIL Open Font License), servidas pelo próprio site */
+@font-face { font-family: "Unbounded"; src: url(/assets/fontes/unbounded.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(/assets/fontes/figtree.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+
 :root {
-  --vinho: #73160f;
-  --vinho-fundo: #560e09;
-  --marmore: #f3f5f6;
-  --aluminio: #c5ccd1;
-  --vidro: #163d57;
-  --preto: #000;
-  --texto: #38424a;
-  --margem: clamp(1.25rem, 5vw, 4.5rem);
-  --respiro: clamp(4rem, 9vw, 7.5rem);
+  --vinho: #65080f; --vinho-fundo: #4a050a; --creme: #f5e9d9; --claro: #fcf8f1; --marrom: #2b160f;
+  --margem: clamp(1.25rem, 6vw, 5rem); --respiro: clamp(4.5rem, 9vw, 8rem);
+  --titulo: "Unbounded", "Arial Black", system-ui, sans-serif;
 }
-
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
-
-body {
-  margin: 0;
-  font-family: "Avenir Next", Avenir, "Segoe UI", Roboto, system-ui, sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: var(--texto);
-  background: #fff;
-  -webkit-font-smoothing: antialiased;
-}
-
-img, svg { display: block; }
-a { color: var(--vinho); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Figtree", system-ui, sans-serif; font-size: 1.125rem; line-height: 1.6; color: var(--marrom); background: var(--creme); -webkit-font-smoothing: antialiased; }
+img { display: block; }
+a { color: var(--vinho); text-underline-offset: .25em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--vidro); outline-offset: 3px; }
-
+:focus-visible { outline: 3px solid var(--vinho); outline-offset: 3px; }
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { color: var(--preto); font-weight: 600; text-wrap: balance; }
-h2 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.08; letter-spacing: -.025em; }
-h3 { font-size: clamp(1.35rem, 2vw, 1.625rem); line-height: 1.25; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 700; text-wrap: balance; }
+h2 { color: var(--vinho); font-size: clamp(1.65rem, 3.67vw, 3.2rem); line-height: 1.1; letter-spacing: -.028em; text-transform: uppercase; }
+h3 { font-size: clamp(1.17rem, 1.88vw, 1.65rem); line-height: 1.2; letter-spacing: -.035em; }
 
-/* Topo */
-.topo {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: #fff;
-  border-bottom: 1px solid var(--aluminio);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 1.1rem var(--margem);
-}
-.marca img { width: 176px; height: auto; }
+.topo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: .8rem var(--margem); background: var(--marrom); transition: background-color .25s, padding .25s; }
+/* na página inicial o topo fica sobre a foto e só ganha fundo ao rolar */
+.topo.sobre-foto { position: fixed; left: 0; right: 0; }
+.topo.no-alto { padding-top: 1.4rem; padding-bottom: 1.4rem; background: transparent; }
+.topo :focus-visible { outline-color: var(--creme); }
+.marca img { width: 142px; height: auto; filter: brightness(0) invert(1); }
 .topo nav { display: none; gap: 2rem; }
-.topo nav a { color: var(--preto); font-size: 1rem; font-weight: 500; text-decoration: none; }
+.topo nav a { color: var(--creme); font-size: 1rem; font-weight: 500; text-decoration: none; }
 .topo nav a:hover { text-decoration: underline; }
 
-/* Botões */
-.botao {
-  display: inline-block;
-  padding: .85rem 1.5rem;
-  border: 2px solid var(--vinho);
-  border-radius: 6px;
-  background: var(--vinho);
-  color: #fff;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
-  text-decoration: none;
-}
+.botao { display: inline-block; padding: .95rem 1.7rem; border: 2px solid var(--vinho); border-radius: 99px; background: var(--vinho); color: var(--creme); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
 .botao:hover { background: var(--vinho-fundo); border-color: var(--vinho-fundo); }
+.escuro { color: var(--creme); }
+.escuro h1, .escuro h2, .escuro h3, .escuro a:not(.botao) { color: var(--creme); }
+.escuro :focus-visible { outline-color: var(--creme); }
+.escuro .botao { background: var(--creme); border-color: var(--creme); color: var(--vinho); }
+.escuro .botao:hover { background: #fff; border-color: #fff; }
+.escuro .botao.linha { background: transparent; color: var(--creme); }
+.escuro .botao.linha:hover { background: rgba(245, 233, 217, .14); }
 
-/* Abertura: mesmo desenho do logo, linha pequena em cima e grande embaixo, com a gota à direita */
-.abertura { background: var(--vinho); color: #fff; padding: clamp(2.5rem, 5vw, 4.5rem) var(--margem); }
-.abertura h1 { color: #fff; font-size: clamp(3.4rem, 8.7vw, 9rem); line-height: .95; letter-spacing: -.04em; }
+.abertura { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 80px); padding: 9rem var(--margem) clamp(2.5rem, 6vw, 5rem); background: var(--marrom); }
+.abertura .foto { position: absolute; top: 0; right: 0; z-index: -2; width: 100%; height: 100vw; object-fit: cover; }
+/* no celular a foto fica em cima e some no marrom antes de o texto começar */
+.com-foto { justify-content: flex-start; min-height: 100svh; padding-top: calc(77vw + 3.4rem); }
+.com-foto .foto { top: 3.4rem; }
+.com-foto::before { content: ""; position: absolute; inset: 3.4rem 0 0; z-index: -1; background: linear-gradient(to bottom, rgba(43, 22, 15, .05) 48vw, rgba(43, 22, 15, .8) 77vw, var(--marrom) 99vw); }
+.com-foto::after { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 7.5rem; background: linear-gradient(to bottom, var(--marrom) 46%, rgba(43, 22, 15, 0)); }
+.abertura h1 { font-size: clamp(1.97rem, 5.64vw, 5.83rem); line-height: 1.08; letter-spacing: -.04em; text-transform: uppercase; }
 .abertura h1 span { display: block; }
-.abertura .antes {
-  display: flex;
-  align-items: center;
-  min-height: 28vw;
-  margin-bottom: 1.2rem;
-  color: #d3dade;
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -.01em;
-}
-.abertura .depois { clear: right; }
-.abertura p { max-width: 32em; margin-top: 1.75rem; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.5; }
-.abertura .gota {
-  float: right;
-  width: 18vw;
-  height: auto;
-  margin-left: 1.1rem;
-  animation: digital 1.1s cubic-bezier(.3, 0, .2, 1) both;
-}
-.abertura :focus-visible, .onde :focus-visible { outline-color: #fff; }
-.abertura .botao, .onde .botao { border-color: #fff; background: #fff; color: var(--vinho); }
-.abertura .botao:hover, .onde .botao:hover { background: var(--marmore); }
-.abertura .botao.linha { background: transparent; color: #fff; }
-.abertura .botao.linha:hover { background: var(--vinho-fundo); }
-.acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+.abertura .antes { margin-bottom: 1.1rem; font-family: "Figtree", sans-serif; font-size: clamp(1.25rem, 2vw, 1.9rem); font-weight: 500; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+.abertura p { margin-top: 1.6rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+.abertura picture ~ .gota { display: none; }
+.abertura .gota { position: absolute; top: 1.5rem; right: var(--margem); width: 26vw; height: auto; animation: digital 1.1s cubic-bezier(.3, 0, .2, 1) both; }
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+@keyframes digital { from { clip-path: circle(0 at 44% 60%); } to { clip-path: circle(100% at 44% 60%); } }
 
-/* A digital aparece do centro para fora, como um dedo que encosta */
-@keyframes digital {
-  from { clip-path: circle(0 at 44% 60%); }
-  to { clip-path: circle(100% at 44% 60%); }
-}
+/* As fotos têm o recorte da gota: uma ponta e o resto redondo */
+.quem { display: grid; gap: 2.75rem; padding: var(--respiro) var(--margem); }
+.quem p { max-width: 32em; margin-top: 1.1rem; font-size: 1.2rem; }
+.quem h2 + p { margin-top: 1.75rem; }
+.quem img, .encontros img { width: 100%; height: auto; object-fit: cover; }
+.quem img { border-radius: 9rem 9rem 9rem 0; }
 
-/* Onde: a fachada num tom só, com o céu e as bordas sumindo no azul do vidro */
-.onde {
-  display: grid;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--vidro);
-  color: #fff;
-  padding-top: var(--respiro);
-}
-.onde > div { padding: 0 var(--margem); }
-.onde h2 { color: #fff; }
-.onde p { max-width: 24em; margin: 1.25rem 0 2rem; }
-.onde img {
-  width: 100%;
-  height: auto;
-  margin-top: 1rem;
-  filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: luminosity;
-  opacity: .88;
-  -webkit-mask: linear-gradient(to bottom, transparent 2%, #000 38%), linear-gradient(to right, transparent, #000 9%);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(to bottom, transparent 2%, #000 38%) intersect, linear-gradient(to right, transparent, #000 9%);
-}
+.encontros { display: grid; gap: 2.75rem; background: var(--claro); border-radius: 0 clamp(4rem, 14vw, 11rem) 0 0; padding: var(--respiro) var(--margem); }
+.encontros img { aspect-ratio: 1; object-position: 50% 0; border-radius: 9rem 9rem 0 9rem; }
+.encontros h3 { margin-top: 2.25rem; }
+.encontros p { max-width: 32em; margin: .7rem 0 .9rem; }
+.encontros a { font-weight: 600; }
 
-/* Encontros */
-.encontros { background: var(--marmore); padding: var(--respiro) var(--margem); }
-.encontros .par { display: grid; gap: 2.75rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
-.encontros p { max-width: 30em; margin: .6rem 0 1rem; }
-.encontros .par a { font-weight: 600; }
+.onde { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 3rem; background: var(--vinho); padding: var(--respiro) var(--margem); }
+.onde .linhas { position: absolute; z-index: -1; left: -45vw; top: -60vw; width: 170vw; max-width: none; height: auto; opacity: .07; }
+.onde p { max-width: 25em; margin: 1.4rem 0 2rem; font-size: 1.2rem; }
+.onde .predio { width: 100%; aspect-ratio: 5/4; height: auto; object-fit: cover; object-position: 22% 50%; border-radius: 0 9rem 9rem 9rem; filter: grayscale(1) sepia(.35) contrast(1.05); }
 
-/* Quem somos */
-.quem { display: grid; gap: 2rem; padding: var(--respiro) var(--margem); }
-.quem p { max-width: 34em; }
-.quem p + p { margin-top: 1.1rem; }
+.apostolos { display: grid; gap: 2.5rem; padding: var(--respiro) var(--margem); }
+.apostolos p { margin-top: 1rem; font-size: 1.2rem; }
+.apostolos .quadro { position: relative; isolation: isolate; overflow: hidden; background: var(--vinho); border-radius: 9rem 0 9rem 9rem; padding-top: 3rem; }
+.apostolos .digital { position: absolute; z-index: -1; right: -10%; top: -75%; width: 95%; height: auto; opacity: .22; }
+.apostolos .retrato { width: 108%; max-width: none; height: auto; margin-left: -4%; }
 
-/* Apóstolos: recortados sobre o vinho, com a digital do logo atrás */
-.apostolos {
-  position: relative;
-  display: grid;
-  gap: 2.5rem;
-  overflow: hidden;
-  background: var(--vinho);
-  color: #fff;
-  padding-top: clamp(3.5rem, 7vw, 6rem);
-}
-.apostolos div { position: relative; padding: 0 var(--margem); }
-.apostolos h2 { color: #fff; }
-.apostolos p { margin-top: 1rem; font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
-.apostolos .retrato { position: relative; width: 100%; height: auto; }
-/* só a parte redonda da gota, com o centro da digital atrás dos dois */
-.apostolos .digital {
-  position: absolute;
-  left: 2vw;
-  bottom: -25vw;
-  width: 104vw;
-  max-width: none;
-  height: auto;
-  clip-path: inset(42% 0 0 0);
-  opacity: .2;
-}
-
-/* Contato e rodapé, no azul do vidro da fachada */
-.contato { background: var(--vidro); color: #dbe5eb; padding: var(--respiro) var(--margem) 2.5rem; }
-.contato h2 { color: #fff; }
-.contato a { color: #fff; }
-.contato :focus-visible { outline-color: #fff; }
+.contato { background: var(--marrom); padding: var(--respiro) var(--margem) 2.5rem; }
 .contato .canais { display: grid; gap: 2rem; margin-top: 2.5rem; }
 .contato ul { list-style: none; margin: 0; padding: 0; }
 .contato li { padding: .3rem 0; }
 .contato .principal { font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
-.legal {
-  margin-top: var(--respiro);
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, .28);
-  font-size: 1rem;
-}
+.legal { margin-top: var(--respiro); padding-top: 1.5rem; border-top: 1px solid rgba(245, 233, 217, .28); font-size: 1rem; }
 .legal p + p { margin-top: .35rem; }
+
 .curto { padding-top: 2.5rem; }
 .curto .legal { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* Política de privacidade */
-.politica { padding: clamp(2rem, 5vw, 4.5rem) var(--margem) var(--respiro); }
+.politica { background: var(--claro); padding: clamp(2.5rem, 5vw, 4.5rem) var(--margem) var(--respiro); }
 .politica .texto { max-width: 42rem; }
-.politica h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.05; letter-spacing: -.03em; }
+.politica h1 { color: var(--vinho); font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.028em; text-transform: uppercase; }
 .politica .atualizado { margin: 1rem 0 2.5rem; }
-.politica h2 { margin: 2.75rem 0 .75rem; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.01em; }
+.politica h2 { margin: 2.75rem 0 .75rem; color: var(--marrom); font-size: 1.25rem; line-height: 1.3; text-transform: none; }
 .politica p { margin-bottom: 1rem; }
 .politica ul { margin: 0 0 1rem; padding-left: 1.2rem; }
 .politica li { margin-bottom: .45rem; }
-.politica .caixa { margin: 1.25rem 0; padding: 1.25rem 1.5rem; background: var(--marmore); }
+.politica .caixa { margin: 1.25rem 0; padding: 1.25rem 1.5rem; background: var(--creme); }
 .politica .caixa p { margin: 0; }
 
 @media (min-width: 800px) {
-  .topo nav { display: flex; }
-  .marca img { width: 208px; }
-  .abertura { display: grid; grid-template-columns: 1fr 23vw; gap: 3vw; align-items: center; }
-  .abertura .gota { float: none; order: 1; width: 100%; margin: 0; }
-  .abertura .antes { display: block; min-height: 0; margin-bottom: 1vw; font-size: clamp(1.4rem, 2.7vw, 2.8rem); }
-  .onde { grid-template-columns: 1fr 63vw; align-items: center; padding-top: 0; }
-  .onde > div { padding-right: 0; }
-  .onde h2 { font-size: clamp(1.9rem, 3.7vw, 3.5rem); }
-  .onde img { margin-top: 0; }
-  .encontros .par { grid-template-columns: 1fr 1fr; gap: 5vw; }
-  .quem { grid-template-columns: 5fr 6fr; gap: 5vw; }
-  .apostolos { grid-template-columns: 58vw 1fr; gap: 4vw; align-items: center; }
-  .apostolos div { order: 1; padding: 0 var(--margem) clamp(3.5rem, 7vw, 6rem) 0; }
-  .apostolos h2 { font-size: clamp(1.75rem, 3.4vw, 3.25rem); }
-  .apostolos .retrato { align-self: end; }
-  .apostolos .digital { left: -3vw; top: -42vw; bottom: auto; width: 64vw; }
+  .topo nav { display: flex; } .marca img { width: 164px; }
+  .abertura { justify-content: center; padding-top: 4rem; padding-bottom: 4rem; min-height: min(calc(100svh - 90px), 900px); }
+  .com-foto { min-height: min(100svh, 960px); padding-top: 7rem; }
+  .abertura > div { max-width: 50vw; }
+  .abertura .gota { top: 2.5rem; width: 20vw; max-height: 80%; }
+  .abertura picture ~ .gota { display: block; top: 7rem; width: 9vw; }
+  .abertura .foto { top: 0; width: 72%; height: 100%; object-position: 50% 75%; }
+  .com-foto::before { inset: 0; background: linear-gradient(to right, var(--marrom) 28.5%, rgba(43, 22, 15, .55) 50%, rgba(43, 22, 15, .08) 72%); }
+  .com-foto::after { height: 11rem; background: linear-gradient(to bottom, rgba(43, 22, 15, .92) 25%, rgba(43, 22, 15, 0)); }
+  .quem { grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; }
+  .encontros { grid-template-columns: 5fr 6fr; gap: 6vw; align-items: center; }
+  .encontros img { aspect-ratio: 5/6; }
+  .onde { grid-template-columns: 5fr 6fr; gap: 6vw; align-items: center; }
+  .onde .linhas { left: -30vw; top: -70vw; width: 120vw; }
+  .apostolos { grid-template-columns: 6fr 5fr; gap: 6vw; align-items: center; }
   .contato .canais { grid-template-columns: 2fr 1fr; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .abertura .gota { animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .topo { transition: none; } .abertura .gota { animation: none; } }

@@ -13,9 +13,10 @@
   <meta property="og:description" content="Não somos um lugar para frequentar, mas uma família para pertencer.">
   <meta property="og:url" content="https://familiadafe.com/">
   <meta property="og:image" content="https://familiadafe.com/assets/compartilhar.jpg">
-  <meta name="theme-color" content="#73160f">
+  <meta name="theme-color" content="#2b160f">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fontes/unbounded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">
   {
@@ -44,7 +45,7 @@
   </script>
 </head>
 <body>
-  <header class="topo">
+  <header class="topo sobre-foto">
     <a class="marca" href="/" aria-label="Família da Fé, página inicial">
       <img src="/assets/logo.svg" alt="Igreja Família da Fé" width="816" height="208">
     </a>
@@ -55,9 +56,21 @@
       <a href="#contato">Contato</a>
     </nav>
   </header>
+  <script>
+    (function () {
+      var topo = document.querySelector('.topo');
+      function ajustar() { topo.classList.toggle('no-alto', window.scrollY < 40); }
+      window.addEventListener('scroll', ajustar, { passive: true });
+      ajustar();
+    })();
+  </script>
 
   <main>
-    <section class="abertura">
+    <section class="abertura com-foto escuro">
+      <picture>
+        <source media="(min-width: 800px)" srcset="/assets/igreja-larga.webp">
+        <img class="foto" src="/assets/igreja-alta.webp" alt="A igreja reunida no culto, em pé, com o louvor no palco" width="1100" height="1100" fetchpriority="high">
+      </picture>
       <img class="gota" src="/assets/gota.svg" alt="" width="660" height="1030">
       <div>
         <h1><span class="antes">Não somos um lugar para frequentar,</span> <span class="depois">mas uma família para pertencer.</span></h1>
@@ -69,50 +82,51 @@
       </div>
     </section>
 
-    <section id="onde" class="onde">
+    <section id="quem-somos" class="quem">
+      <div>
+        <h2>Ninguém foi feito para caminhar sozinho</h2>
+        <p>A Família da Fé é uma igreja evangélica em Pelotas. A nossa vida de igreja não termina no culto: ela continua nas células, onde a gente se conhece pelo nome e divide a vida de perto.</p>
+        <p>Se é a sua primeira vez, venha como você está. Vamos te receber com alegria.</p>
+      </div>
+      <img src="/assets/adoracao.webp" alt="Homem com a mão erguida em adoração, no meio da igreja" width="1200" height="1100" loading="lazy">
+    </section>
+
+    <section id="encontros" class="encontros">
+      <img src="/assets/louvor.webp" alt="Homem de braços abertos com o microfone na mão, durante o louvor" width="980" height="1160" loading="lazy">
+      <div>
+        <h2>No domingo, todos juntos. Na semana, nas casas.</h2>
+        <h3>Culto, domingo às 19h</h3>
+        <p>Louvor, palavra e comunhão, com toda a igreja reunida. Não pode vir? O culto é transmitido ao vivo no nosso canal.</p>
+        <a href="https://www.youtube.com/@Ibe-Fam%C3%ADliadaF%C3%A9" target="_blank" rel="noopener">Assistir no YouTube</a>
+        <h3>Células, durante a semana</h3>
+        <p>Pequenos grupos que se reúnem nas casas para orar, estudar a Bíblia e cuidar uns dos outros. Nós te ajudamos a achar uma perto de você.</p>
+        <a href="https://wa.me/5553991356840?text=Ol%C3%A1%21%20Quero%20encontrar%20uma%20c%C3%A9lula%20perto%20da%20minha%20casa." target="_blank" rel="noopener">Encontrar uma célula</a>
+      </div>
+    </section>
+
+    <section id="onde" class="onde escuro">
+      <img class="linhas" src="/assets/gota.svg" alt="">
       <div>
         <h2>Avenida Cidade de Lisboa, 275</h2>
         <p>Fragata, Pelotas-RS. Procure o prédio de vidro com o nosso logo na parede branca.</p>
         <a class="botao" href="https://maps.app.goo.gl/MUiiZ89kT7nzAWJY8" target="_blank" rel="noopener">Abrir no mapa</a>
       </div>
-      <img src="/assets/fachada.webp" alt="Fachada da igreja: prédio de vidro azul, com o logo da Família da Fé numa parede de mármore branco e o número 275 na entrada" width="1406" height="918">
-    </section>
-
-    <section id="encontros" class="encontros">
-      <h2>No domingo, todos juntos.<br> Na semana, nas casas.</h2>
-      <div class="par">
-        <div>
-          <h3>Culto, domingo às 19h</h3>
-          <p>Louvor, palavra e comunhão, com toda a igreja reunida. Não pode vir? O culto é transmitido ao vivo no nosso canal.</p>
-          <a href="https://www.youtube.com/@Ibe-Fam%C3%ADliadaF%C3%A9" target="_blank" rel="noopener">Assistir no YouTube</a>
-        </div>
-        <div>
-          <h3>Células, durante a semana</h3>
-          <p>Pequenos grupos que se reúnem nas casas para orar, estudar a Bíblia e cuidar uns dos outros. Nós te ajudamos a achar uma perto de você.</p>
-          <a href="https://wa.me/5553991356840?text=Ol%C3%A1%21%20Quero%20encontrar%20uma%20c%C3%A9lula%20perto%20da%20minha%20casa." target="_blank" rel="noopener">Encontrar uma célula</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="quem-somos" class="quem">
-      <h2>Ninguém foi feito para caminhar sozinho</h2>
-      <div>
-        <p>A Família da Fé é uma igreja evangélica em Pelotas. A nossa vida de igreja não termina no culto: ela continua nas células, onde a gente se conhece pelo nome e divide a vida de perto.</p>
-        <p>Se é a sua primeira vez, venha como você está. Vamos te receber com alegria.</p>
-      </div>
+      <img class="predio" src="/assets/fachada.webp" alt="Fachada da igreja: prédio de vidro azul, com o logo da Família da Fé numa parede de mármore branco e o número 275 na entrada" width="1406" height="918">
     </section>
 
     <section class="apostolos">
-      <img class="digital" src="/assets/gota.svg" alt="" width="660" height="1030">
+      <div class="quadro">
+        <img class="digital" src="/assets/gota.svg" alt="">
+        <img class="retrato" src="/assets/apostolos.webp" alt="Apóstolos Daniela Casanova e Eduardo Casanova, sorrindo" width="1440" height="850">
+      </div>
       <div>
-        <h2>Eduardo Casanova e Daniela Casanova</h2>
+        <h2>Eduardo e Daniela Casanova</h2>
         <p>Apóstolos da Igreja Família da Fé.</p>
       </div>
-      <img class="retrato" src="/assets/apostolos.webp" alt="Apóstolos Daniela Casanova e Eduardo Casanova, sorrindo" width="1440" height="850" loading="lazy">
     </section>
   </main>
 
-  <footer id="contato" class="contato">
+  <footer id="contato" class="contato escuro">
     <h2>Fale com a gente</h2>
     <div class="canais">
       <ul class="principal">
